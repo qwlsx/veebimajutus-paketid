@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veebimajutuse baaspaketid</title>
+    
+    <!-- Подключаю шрифты из Google Fonts (Montserrat и Roboto), как требуется в задании -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Общие стили для страницы */
+        body {
+            background-color: #f0f2f5;
+            /* Использую семейство шрифтов из Google Fonts */
+            font-family: 'Montserrat', 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+
+        /* Контейнер-сетка, чтобы карточки стояли ровно друг с другом */
+        .pricing-container {
+            display: flex;
+            gap: 20px;
+            max-width: 850px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap; /* Для адаптивности на маленьких экранах */
+        }
+
+        /* Общие стили для обеих карточек (уменьшил ширину и отступы для компактности) */
+        .card {
+            flex: 1;
+            min-width: 270px;
+            max-width: 330px;
+            padding: 35px 25px;
+            border-radius: 14px;
+            text-align: center;
+            border: 4px solid #000000; /* Четкий черный контур карточки */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            box-sizing: border-box;
+        }
+
+        /* Пакет STARTER — задаю темно-синий цвет фона и белый текст */
+        .starter {
+            background-color: #2e3e7a;
+            color: #ffffff;
+        }
+
+        /* Пакет BUSINESS — задаю оливково-желтый цвет фона */
+        .business {
+            background-color: #c9bf5c;
+            color: #ffffff;
+        }
+
+        /* Стили для маленького верхнего текста */
+        h2 {
+            font-size: 11px;
+            font-weight: 700;
+            /* Выполняю требование задания: использую letter-spacing для межбуквенного интервала */
+            letter-spacing: 1.5px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        /* Главные названия тарифов (чуть уменьшил шрифт, добавил тень для объема) */
+        h1 {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Скидочная строка */
+        .promo-text {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin: 0 0 5px 0;
+        }
+
+        /* Блок с ценами */
+        .price-box {
+            margin-bottom: 25px;
+        }
+
+        /* Выполняю требование задания: использую тег span для самой цифры цены (сделал чуть компактнее) */
+        .price-amount {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1;
+            display: block;
+        }
+
+        .price-normal {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+            margin: 5px 0 0 0;
+        }
+
+        /* Применяю зачеркивание только для цены в строке NORM., не трогая само слово NORM. */
+        .old-price {
+            text-decoration: line-through;
+            margin-left: 3px;
+        }
+
+        /* Выполняю требование: стилизую списки возможностей через ul и li */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto 25px auto;
+            max-width: 190px;
+            text-align: left;
+        }
+
+        li {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 0 8px 28px;
+            position: relative;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Разделительные линии */
+        }
+
+        li:last-child {
+            border-bottom: none; /* Убираю линию у последнего пункта */
+        }
+
+        /* Стилизация круглых иконок-галочек через CSS */
+        .checked::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffffff;
+            background-color: #2b74e2; /* Синий font круглых галочек */
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+        }
+
+        /* Стилизация недоступного пункта (крестик и полупрозрачность) */
+        .crossed {
+            opacity: 0.4;
+        }
+        .crossed::before {
+            content: "✕";
+            position: absolute;
+            left: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        /* Выполняю требование: использую тег p и настраиваю line-height (высоту строки) для описания */
+        .description {
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 55px; /* Чтобы карточки визуально были строго одного размера */
+            opacity: 0.9;
+        }
+
+        /* Выполняю требование задания: стилизую тег ссылки 'a' под круглую овальную кнопку */
+        .btn {
+            display: inline-block;
+            width: 85%;
+            padding: 11px 0;
+            border-radius: 50px; /* Делает кнопку овальной */
+            font-weight: 900;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* Индивидуальные цвета кнопок под дизайн */
+        .starter .btn {
+            background-color: #53cae5; /* Голубой */
+            color: #ffffff;
+        }
+
+        .business .btn {
+            background-color: #ebe484; /* Светло-желтый */
+            color: #ffffff;
+        }
+
+        /* Интерактив при наведении курсора */
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Подвал карточки с текстом о гарантии */
+        .guarantee-title {
+            font-size: 10px;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            letter-spacing: 0.3px;
+        }
+
+        .guarantee-sub {
+            font-size: 8px;
+            opacity: 0.65;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="pricing-container">
+    
+    <!-- МОЯ ПЕРВАЯ КАРТОЧКА: STARTER -->
+    <div class="card starter">
+        <h2>KÕIGE SOODSAM</h2>
+        <h1>STARTER</h1>
+        <p class="promo-text">ESIMENE AASTA -50%</p>
+        
+        <div class="price-box">
+            <!-- Обернул цену в тег span по заданию -->
+            <span class="price-amount">3,67</span>
+            <!-- Обернул старую цену в отдельный тег span, чтобы зачеркнуть её отдельно от слова NORM. -->
+            <p class="price-normal">NORM. <span class="old-price">7,34€+KM</span></p>
+        </div>
+
+        <!-- Список преимуществ через ul/li -->
+        <ul>
+            <li class="checked">16 GB</li>
+            <li class="checked">PRIVAATNE POSTKAST</li>
+            <li class="crossed">OMA IP AADRESS</li>
+        </ul>
+
+        <p class="description">
+            SEE PAKETT SOBIB HÄSTI KUI ALUSTAD OMA ESIMESE KODULEHE TEGEMIST NING SOOVID ENNAST INTERNETIS NÄHTAVAKS TEHA.
+        </p>
+
+        <!-- Кнопка ТELLI на базе тега а -->
+        <a href="#" class="btn">TELLI</a>
+        
+        <p class="guarantee-title">30-PÄEVANE RAHA TAGASI GARANTII</p>
+        <p class="guarantee-sub">KEHTIB AINULT VEEBIMAJUTUSE BAASPAKETILE</p>
+    </div>
+
+
+    <!-- МОЯ ВТОРАЯ КАРТОЧКА: BUSINESS -->
+    <div class="card business">
+        <h2>KÕIGE POPULAARSEM</h2>
+        <h1>BUSINESS</h1>
+        <p class="promo-text">ESIMENE AASTA -50%</p>
+        
+        <div class="price-box">
+            <span class="price-amount">6,47</span>
+            <!-- Обернул старую цену в отдельный тег span, чтобы зачеркнуть её отдельно от слова NORM. -->
+            <p class="price-normal">NORM. <span class="old-price">12,94€+KM</span></p>
+        </div>
+
+        <ul>
+            <li class="checked">24 GB</li>
+            <li class="checked">PRIVAATNE POSTKAST</li>
+            <li class="checked">OMA IP AADRESS</li>
+        </ul>
+
+        <p class="description">
+            KINDEL VALIK KASVAVA E-ÄRI PÜSTIHOIDMISEKS, SUUREM MAHT VEEBILE JA E-POSTILE NING ROHKEM SAMAAEGSEID VEEBIKÜLASTAJAID.
+        </p>
+
+        <a href="#" class="btn">TELLI</a>
+        
+        <p class="guarantee-title">30-PÄEVANE RAHA TAGASI GARANTII</p>
+        <p class="guarantee-sub">KEHTIB AINULT VEEBIMAJUTUSE BAASPAKETILE</p>
+    </div>
+
+</div>
+
+</body>
+</html>
